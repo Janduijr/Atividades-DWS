@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+</head>
+<body>
+    <h2>SignUp</h2>
+    <form action="{% url 'signup' %}" method='POST'>
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">Criar</button>
+    </form>
+    <p>Ja possue conta?<a href="{% url 'login' %}">Login</a></p>
+</body>
+</html>

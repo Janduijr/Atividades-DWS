@@ -19,7 +19,7 @@
                     </form>
                 {% else %}
                     <a class="btn btn-light btn-sm" href="{% url 'login' %}">Entrar</a>
-                    <a class="btn btn-light btn-sm" href="#">Cadastrar</a>
+                    <a class="btn btn-light btn-sm" href="{% url 'signup' %}">Cadastrar</a>
                 {% endif %}
                 <a class="btn btn-outline-light btn-sm" href="{% url 'sobre' %}">Sobre</a>
             </div>

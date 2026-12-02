@@ -4,9 +4,10 @@ from django.shortcuts import get_list_or_404, get_object_or_404
 from .forms import AutorForms, LivroForms
 from django.views import generic
 from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
 # Create your views here.
 
-class listar_livros_view(generic.ListView):
+class listar_livros_view(LoginRequiredMixin, generic.ListView):
     template_name = 'biblioteca/listar_livros.html'
     context_object_name = 'livros'
     
@@ -14,26 +15,26 @@ class listar_livros_view(generic.ListView):
         return Livro.objects.all().order_by('titulo')
 
 
-class criar_autor_view(generic.CreateView):
+class criar_autor_view(LoginRequiredMixin, generic.CreateView):
     model = Livro
     form_class = AutorForms
     template_name = 'biblioteca/criar_autor.html'
     success_url = reverse_lazy('listar_livros')
 
 
-class criarlivroView(generic.CreateView):
+class criarlivroView(LoginRequiredMixin, generic.CreateView):
     model = Livro
     form_class = LivroForms
     template_name = 'biblioteca/livro.html'
     success_url = reverse_lazy('listar_livros')
 
-class editarlivroView(generic.UpdateView):
+class editarlivroView(LoginRequiredMixin, generic.UpdateView):
     model = Livro
     form_class = LivroForms
     template_name = 'biblioteca/livro.html'
     success_url = reverse_lazy('listar_livros')
 
-class autor_detalhe_view(generic.DetailView):
+class autor_detalhe_view(LoginRequiredMixin, generic.DetailView):
     model = Autor
     template_name = 'biblioteca/autor_detalhe.html'
     pk_url_kwarg = 'autor_id'
@@ -43,13 +44,13 @@ class autor_detalhe_view(generic.DetailView):
         context['livros'] = Livro.objects.filter(autor=self.object)
         return context
 
-class ExcluirLivroView(generic.DeleteView):
+class ExcluirLivroView(LoginRequiredMixin, generic.DeleteView):
     model = Livro
     template_name = 'biblioteca/livro_deletar.html'
     context_object_name = 'livro'
     success_url = reverse_lazy('listar_livros')
 
-class SobreView(generic.TemplateView):
+class SobreView(LoginRequiredMixin, generic.TemplateView):
     template_name = 'biblioteca/sobre.html'
 
     def get_context_data(self, **kwargs):
