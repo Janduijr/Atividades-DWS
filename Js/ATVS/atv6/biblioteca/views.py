@@ -4,7 +4,7 @@ from django.shortcuts import get_list_or_404, get_object_or_404
 from .forms import AutorForms, LivroForms
 from django.views import generic
 from django.urls import reverse_lazy
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 # Create your views here.
 
 class listar_livros_view(LoginRequiredMixin, generic.ListView):
@@ -28,12 +28,15 @@ class criarlivroView(LoginRequiredMixin, generic.CreateView):
     template_name = 'biblioteca/livro.html'
     success_url = reverse_lazy('listar_livros')
 
-class editarlivroView(LoginRequiredMixin, generic.UpdateView):
+class editarlivroView(LoginRequiredMixin, UserPassesTestMixin,generic.UpdateView):
     model = Livro
     form_class = LivroForms
     template_name = 'biblioteca/livro.html'
     success_url = reverse_lazy('listar_livros')
-
+    
+    def test_func(self):
+        return self.get_object().registered_by == self.request.user
+    
 class autor_detalhe_view(LoginRequiredMixin, generic.DetailView):
     model = Autor
     template_name = 'biblioteca/autor_detalhe.html'
@@ -44,11 +47,15 @@ class autor_detalhe_view(LoginRequiredMixin, generic.DetailView):
         context['livros'] = Livro.objects.filter(autor=self.object)
         return context
 
-class ExcluirLivroView(LoginRequiredMixin, generic.DeleteView):
+class ExcluirLivroView(LoginRequiredMixin, UserPassesTestMixin,generic.DeleteView):
     model = Livro
     template_name = 'biblioteca/livro_deletar.html'
     context_object_name = 'livro'
     success_url = reverse_lazy('listar_livros')
+    
+    def test_func(self):
+        return self.get_object().registered_by == self.request.user
+    
 
 class SobreView(LoginRequiredMixin, generic.TemplateView):
     template_name = 'biblioteca/sobre.html'

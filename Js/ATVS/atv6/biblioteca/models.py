@@ -1,6 +1,7 @@
 from django.db import models
 from django.core.validators import MinLengthValidator, FileExtensionValidator
 from .validators import validate_ano, validade_paginas, validade_isbn, validade_tamanho
+from django.conf import settings
 
 # Create your models here.
 
@@ -30,6 +31,7 @@ class Livro(models.Model):
     paginas = models.PositiveIntegerField(null=True, blank=True, validators=[validade_paginas])
     isbn = models.CharField(null=True, blank=True, validators=[validade_isbn])
     capa = models.ImageField('imagem', upload_to='livros/', blank=True, validators=[FileExtensionValidator(['jpeg','png','jpg']), validade_tamanho])
+    registered_by = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name='autor', on_delete=models.CASCADE, related_name='livros', null=True, editable=False)
     
     def __str__(self):
         return self.titulo
