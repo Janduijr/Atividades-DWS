@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar Livros</title>
+</head>
+<body>
+    {% for livro in livros %}
+        <h1>{{livro.titulo}}</h1>
+        <p>{{livro.paginas}}</p>
+        <p>{{livro.autor}}</p>
+    {% empty %}
+        <h1>Nao ha livros!</h1>
+    {% endfor %}
+    <a href="{% url 'criar_livro' %}">Criar Livro</a>
+    <a href="{% url 'criar_autor' %}">Criar Autor</a>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Autor</title>
+</head>
+<body>
+    {% if autor %}
+        <form action="{% url 'criar_autor' %}", method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <h2>Livros:</h2>
+            {{ formset.menagemnt_form }}
+            {{ formset.non_form_erros }}
+            {% for forms in formset %}
+                {{forms.as_p}}
+            {% endfor %}
+            <button type="submit">Editar Autor</button>
+        </form>
+        
+    {% else %}
+        <form action="{% url 'criar_autor' %}", method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <h2>Livros:</h2>
+            {{ formset.menagemnt_form }}
+            {{ formset.non_form_erros }}
+            {% for forms in formset %}
+                {{forms.as_p}}
+            {% endfor %}
+            <button type="submit">Criar Autor</button>
+        </form>
+    {% endif %}
+</body>
+</html>

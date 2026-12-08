@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar livro</title>
+</head>
+<body>
+    <form action="{% url 'criar_livro' %}" method="POST">
+        {% csrf_token %}
+        {{form_livro.as_p}}
+        <h2>Ficha tecnica:</h2>
+        {{form_ficha.as_p}}
+        <button type="submit">Criar</button>
+    </form>
+</body>
+</html>
