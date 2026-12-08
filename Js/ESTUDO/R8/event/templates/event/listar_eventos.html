@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar eventos</title>
+</head>
+<body>
+    {% for evento in eventos %}
+        {% if evento.banner %}
+            <img src="{{ evento.banner.url }}" alt="{{ evento.title }}" width="100px">
+        {% else %}
+            <p>Sem imagem</p>
+        {% endif %}
+        <h2>{{evento.title}}</h2>
+        <p>{{evento.date}}</p>
+    {% empty %}
+        <h1>Nao ha eventos!</h1>
+    {% endfor %}
+</body>
+</html>
