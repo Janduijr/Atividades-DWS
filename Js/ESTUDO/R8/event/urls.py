@@ -1,6 +1,6 @@
-from .views import Listar_eventos
+from .views import ListarEventosView
 from django.urls import path
 
 urlpatterns = [
-    path('', Listar_eventos, name='listar_eventos'),
+    path('', ListarEventosView.as_view(), name='listar_eventos'),
 ]
