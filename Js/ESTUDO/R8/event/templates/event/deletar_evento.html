@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deletar Evento</title>
+</head>
+<body>
+    <form action="{% url 'deletar_evento' event.pk %}" method="POST">
+        {% csrf_token %}
+        <h1>Tem certeza que deseja excluir {{event.title}}?</h1>
+        <button type="submit">Excluir</button>
+        <a href="{% url 'listar_eventos' %}">Cancelar</a>
+    </form>
+</body>
+</html>

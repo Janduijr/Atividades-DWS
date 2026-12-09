@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Eventos</title>
+</head>
+<body>
+    <form action="{% url 'editar_evento' event.pk %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form.as_p}}
+        <h2>Ingressos:</h2>
+        {{formset.management_form}}
+        {{formset.non_form_errors}}
+        {% for forms in formset %}
+            {{forms.as_p}}
+        {% endfor %}
+        <button type="submit">Editar</button>
+    </form>
+</body>
+</html>
