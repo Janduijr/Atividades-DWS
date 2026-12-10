@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listagem</title>
+</head>
+<body>
+    {% for evento in eventos %}
+        <div>
+            {% if evento.banner %}
+                <img src="{{evento.banner.url}}" alt="{{evento.titulo}}" width="100px">
+            {% else %}
+                <h3>Nao possui banner</h3>
+            {% endif %}
+            <h1>{{evento.titulo}}</h1>
+            <h3>{{evento.data}}</h3>
+            <a href="{% url 'detalhes_eventos' evento.pk %}">Detalhar</a>
+            <a href="{% url 'edicao_eventos' evento.pk %}">Editar</a>
+            <a href="{% url 'excluir_eventos' evento.pk %}">Excluir</a>
+        </div>
+    {% empty %}
+        <h1>Nao ha eventos!</h1>
+    {% endfor %}
+    <a href="{% url 'criar_eventos' %}">Criar Evento</a>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%if object %}Editar{%else%}Criar{%endif%}</title>
+</head>
+<body>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form.as_p}}
+        {{ form.non_field_errors }}
+        <h3>Tickets:</h3>
+        {{formset.management_form}}
+        {{formset.non_form_errors}}
+        {% for forms in formset %}
+            {{forms.as_p}}
+        {% empty %}
+            <p>Nao ha opcao de tickets!</p>
+        {% endfor %}
+        <button type="submit">{%if object %}Editar{%else%}Criar{%endif%}</button>
+    </form>
+</body>
+</html>
