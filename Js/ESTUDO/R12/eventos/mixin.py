@@ -23,7 +23,7 @@ class TicketFormSetMixin:
             formset.instance = self.object
             formset.save()
         return redirect(self.get_success_url())
-
+    
 
 class UserTestMixin(UserPassesTestMixin):
     def test_func(self):

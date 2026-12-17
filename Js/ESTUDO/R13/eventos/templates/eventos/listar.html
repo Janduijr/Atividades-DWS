@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar</title>
+</head>
+<body>
+    <header>
+        <div>
+            {% if user.is_authenticated %}
+                <h3>Ola, {{user.get_username}}</h3>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Sair</button>
+                </form>
+            {% else %}
+                <h3><a href="{% url 'login' %}">Login</a></h3>
+                <h3><a href="{% url 'cadastro' %}">Cadastro</a></h3>
+            {% endif %}
+        </div>
+    </header>
+    {% for evento in eventos %}
+        <div>
+            {% if evento.banner %}
+                <img src="{{evento.banner.url}}" alt="{{evento.titulo}}" width="100px">
+            {% else %}
+                <p>Nao possui banner</p>
+            {% endif %}
+            <h1>{{evento.titulo}}</h1>
+            <p>{{evento.data}}</p>
+            
+            <a href="{% url 'detalhes' evento.pk %}">Detalhes</a>
+            {% if user == evento.dono %}
+                <a href="{% url 'atualizar' evento.pk %}">Atualizar</a>
+                <a href="{% url 'deletar' evento.pk %}">Deletar</a>
+            {% endif %}
+            
+        </div>
+    {% empty %}
+        <h1>Nao ha eventos!</h1>
+    {% endfor %}
+    <a href="{% url 'criar' %}">Criar Evento</a>
+</body>
+</html>

@@ -9,6 +9,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 
 # Create your views here.
 
+
+
 class ListarEventos(LoginRequiredMixin,generic.ListView):
     template_name = 'eventos/listar.html'
     context_object_name = 'eventos'

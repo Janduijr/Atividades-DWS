@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if object %}Atualizar{%else%}Criar{%endif%}</title>
+</head>
+<body>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form.as_p}}
+        {{ form.non_field_errors }}
+        {{ formset.management_form }}
+        <h1>Tickets:</h1>
+        {% for forms in formset %}
+            {{forms.as_p}}
+        {%endfor%}
+        <button type="submit">{% if object %}Atualizar{%else%}Criar{%endif%}</button>
+    </form>
+</body>
+</html>
