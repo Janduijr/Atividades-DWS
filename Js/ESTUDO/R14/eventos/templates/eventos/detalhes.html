@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes</title>
+</head>
+<body>
+    {% if evento.banner %}
+        <img src="{{evento.banner.url}}" alt="{{evento.titulo}}" width="100px">
+    {% else %}
+        <p>Nao possui banner</p>
+    {% endif %}
+    <h1>{{evento.titulo}}</h1>
+    <p>{{evento.data}}</p>
+    <p>{{evento.capacidade}}</p>
+    <h1>Tickets: </h1>
+    {% for ticket in tickets %}
+        <h3>{{ticket.nome}}</h3>
+        <p>{{ticket.preco}}</p>
+    {% empty %}
+        <h3>Nao possui tickets</h3>
+    {% endfor %}
+    <a href="{% url 'listar' %}">Voltar</a>
+</body>
+</html>
